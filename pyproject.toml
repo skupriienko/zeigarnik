@@ -38,6 +38,12 @@ dependencies = []
 zeigarnik-phoenix-scent-ignite = "zeigarnik_phoenix_scent_ignite.cli:main"
 zeigarnik-phoenix-scent-ignite-mcp = "zeigarnik_phoenix_scent_ignite.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite"
+Repository = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite.git"
+Interactive_Lab = "https://skupriienko.github.io/zeigarnik-phoenix-scent-ignite/"
+Issues = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
