@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeigarnik-phoenix-scent-ignite"
+version = "0.1.0"
+description = "Activation-Energy and Context-Reload Engine: Zeigarnik Inertia Starter, Arrhenius Catalyst Barrier Decomposer, Phoenix Salvage Scorer, Scent Trail, and Cognitive Offload"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "MIT"
+requires-python = ">=3.11"
+keywords = [
+  "zeigarnik",
+  "activation-energy",
+  "productivity",
+  "context-reload",
+  "working-memory",
+  "phoenix",
+  "cognitive-offload"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+zeigarnik-phoenix-scent-ignite = "zeigarnik_phoenix_scent_ignite.cli:main"
+zeigarnik-phoenix-scent-ignite-mcp = "zeigarnik_phoenix_scent_ignite.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zeigarnik_phoenix_scent_ignite = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
