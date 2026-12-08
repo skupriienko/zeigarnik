@@ -1,4 +1,4 @@
-"""OSS MIT license status helper for zeigarnik-phoenix-scent-ignite."""
+"""OSS MIT license status helper for zeigarnik."""
 
 from __future__ import annotations
 

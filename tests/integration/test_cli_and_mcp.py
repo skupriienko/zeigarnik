@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from zeigarnik_phoenix_scent_ignite.cli import main as cli_main
-from zeigarnik_phoenix_scent_ignite.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from zeigarnik.cli import main as cli_main
+from zeigarnik.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

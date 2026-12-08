@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "zeigarnik-phoenix-scent-ignite"
-version = "0.1.0"
-description = "Activation-Energy and Context-Reload Engine: Zeigarnik Inertia Starter, Arrhenius Catalyst Barrier Decomposer, Phoenix Salvage Scorer, Scent Trail, and Cognitive Offload"
+name = "zeigarnik"
+version = "0.1.1"
+description = "Overcome task-initiation paralysis and context-switch amnesia using 2-minute Zeigarnik micro-starters, Arrhenius barrier decomposition, Phoenix salvage scoring, working-memory scent trails, and open-loop offloading."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -35,20 +35,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-zeigarnik-phoenix-scent-ignite = "zeigarnik_phoenix_scent_ignite.cli:main"
-zeigarnik-phoenix-scent-ignite-mcp = "zeigarnik_phoenix_scent_ignite.mcp_server:main"
+zeigarnik = "zeigarnik.cli:main"
+zeigarnik-mcp = "zeigarnik.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite"
-Repository = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite.git"
-Interactive_Lab = "https://skupriienko.github.io/zeigarnik-phoenix-scent-ignite/"
-Issues = "https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite/issues"
+Homepage = "https://github.com/skupriienko/zeigarnik"
+Repository = "https://github.com/skupriienko/zeigarnik.git"
+Interactive_Lab = "https://skupriienko.github.io/zeigarnik/"
+Issues = "https://github.com/skupriienko/zeigarnik/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-zeigarnik_phoenix_scent_ignite = ["py.typed"]
+zeigarnik = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -65,3 +65,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.11"
 strict = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/zeigarnik"]
+tests_dir = ["tests"]

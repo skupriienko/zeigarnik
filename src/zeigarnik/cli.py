@@ -1,4 +1,4 @@
-"""CLI entrypoint for zeigarnik-phoenix-scent-ignite."""
+"""CLI entrypoint for zeigarnik."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .models import OpenLoop, PhoenixCandidate
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="zeigarnik-phoenix-scent-ignite",
+        prog="zeigarnik",
         description="Activation-Energy & Cognitive Context-Reload Engine",
     )
     sub = parser.add_subparsers(dest="command", required=True)

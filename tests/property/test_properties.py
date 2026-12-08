@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from zeigarnik_phoenix_scent_ignite import (
+from zeigarnik import (
     OpenLoop,
     PhoenixCandidate,
     decompose_activation_barrier,

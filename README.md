@@ -1,70 +1,101 @@
-# zeigarnik-phoenix-scent-ignite
+# zeigarnik
 
-[![CI](https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/zeigarnik/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/zeigarnik/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
-Zero-dependency activation-energy and context-reload engine: inertia starters, barrier decomposers, salvage scoring, and scent trails.
-
-## Why It Exists & Architecture
-
-Resuming interrupted engineering work or decomposing high-friction tasks wastes significant cognitive bandwidth. `zeigarnik-phoenix-scent-ignite` generates micro-inertia starters, decomposes activation barriers, scores salvageable artifacts from stalled branches, captures context scent trails, and externalizes open loops.
-
-### Module Layout
-
-- `engine.py` — Inertia starter generator, activation-barrier decomposer, salvage scorer, scent-trail capturer, and open-loop offloader.
-- `models.py` — Typed dataclasses (`InertiaStarter`, `CatalystResult`, `PhoenixReport`, `ScentTrail`, `OffloadReport`).
-- `cli.py` & `mcp_server.py` — CLI (`inertia`, `catalyst`, `phoenix`, `scent-trail`, `offload`) and MCP server.
+High activation energy and frequent context switches cause stalled tasks, lost working-memory context, and abandoned prototypes. `zeigarnik` generates 2-minute inertia starters, decomposes Arrhenius activation barriers, scores Phoenix salvage candidates, captures working-memory scent trails, and externalizes open loops.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/zeigarnik-phoenix-scent-ignite.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## Quickstart
+## Verified Quickstart
+
+### Python API (`examples/quickstart.py`)
+
+```python
+"""Quickstart example for zeigarnik."""
+from zeigarnik import (
+    OpenLoop,
+    PhoenixCandidate,
+    capture_scent_trail,
+    decompose_activation_barrier,
+    externalize_open_loops,
+    generate_inertia_starter,
+    score_phoenix_salvage,
+)
+
+
+def main() -> None:
+    starter = generate_inertia_starter("Write migration validator", est_minutes=45)
+    assert starter.duration_minutes <= 5
+
+    cat = decompose_activation_barrier("Refactor parser", ea=10.0, catalyst_factor=0.4)
+    assert cat.catalyzed_ea < cat.original_ea
+
+    phoenix = score_phoenix_salvage([PhoenixCandidate(name="old-cache", reusability=8.0, strategic_fit=7.5, age_days=30.0)])
+    assert phoenix.candidate_count == 1
+
+    trail = capture_scent_trail("src/engine.py", "parse_ast", "Add edge-case test for empty AST")
+    assert trail.trail_digest
+
+    offload = externalize_open_loops([OpenLoop(title="Reply to PR review", urgency=4)])
+    assert offload.loop_count == 1
+    print("zeigarnik quickstart passed:", starter.micro_action, trail.trail_digest[:8])
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Run the verified example:
+
+```bash
+python examples/quickstart.py
+```
 
 ### CLI
 
 ```bash
-zeigarnik-phoenix-scent-ignite inertia --task "Refactor auth middleware"
-zeigarnik-phoenix-scent-ignite catalyst --task "Migrate database schema"
-zeigarnik-phoenix-scent-ignite scent-trail --file src/auth.py --line 42 --next "Add test"
+zeigarnik --help
 ```
 
-Available CLI subcommands: `inertia`, `catalyst`, `phoenix`, `scent-trail`, `offload`, `check-license`.
-
-### Python API
-
-```python
-from zeigarnik_phoenix_scent_ignite.engine import generate_inertia_starter, capture_scent_trail
-
-print(generate_inertia_starter("Refactor auth middleware"))
-print(capture_scent_trail(file_path="src/auth.py", line=42, next_step="Add token expiry test"))
-```
+Available subcommands: `inertia`, `catalyst`, `phoenix`, `scent-trail`, `offload`, `check-license`
 
 ### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "zeigarnik-phoenix-scent-ignite": {
-      "command": "zeigarnik-phoenix-scent-ignite-mcp",
+    "zeigarnik": {
+      "command": "zeigarnik-mcp",
       "args": []
     }
   }
 }
 ```
 
-Exposed MCP tools: `generate_inertia_starter`, `decompose_activation_barrier`, `score_phoenix_salvage`, `capture_scent_trail`, `externalize_open_loops`.
+## Technical Architecture & Specialist Reference
 
-All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+Full technical specification: [docs/spec.md](docs/spec.md)
 
-## Development & Verification
+- `engine.py` — `generate_inertia_starter`, `decompose_activation_barrier`, `score_phoenix_salvage`, `capture_scent_trail`, `externalize_open_loops`.
+- `models.py` — `InertiaStarter`, `CatalystResult`, `PhoenixCandidate`, `PhoenixReport`, `ScentTrail`, `OpenLoop`, `OffloadReport`.
+
+### Verification
 
 ```bash
 pytest -q
 ```
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+## When NOT to Use
+
+Do not use `zeigarnik` as a distributed task queue (like Celery) or a long-term issue tracker.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 

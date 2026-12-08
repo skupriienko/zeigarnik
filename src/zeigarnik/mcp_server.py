@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for zeigarnik-phoenix-scent-ignite."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for zeigarnik."""
 
 from __future__ import annotations
 
@@ -164,7 +164,7 @@ def handle_request(raw_line: str) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "zeigarnik-phoenix-scent-ignite-mcp",
+                    "name": "zeigarnik-mcp",
                     "version": __version__,
                 },
             },
@@ -220,7 +220,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entrypoint for zeigarnik-phoenix-scent-ignite-mcp."""
+    """Entrypoint for zeigarnik-mcp."""
     return serve_stdio()
 
 

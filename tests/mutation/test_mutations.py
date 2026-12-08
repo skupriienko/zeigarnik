@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from zeigarnik_phoenix_scent_ignite import (
+from zeigarnik import (
     OpenLoop,
     capture_scent_trail,
     decompose_activation_barrier,

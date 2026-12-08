@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from zeigarnik_phoenix_scent_ignite import externalize_open_loops, score_phoenix_salvage
-from zeigarnik_phoenix_scent_ignite.mcp_server import MAX_FRAME_BYTES, handle_request
+from zeigarnik import externalize_open_loops, score_phoenix_salvage
+from zeigarnik.mcp_server import MAX_FRAME_BYTES, handle_request
 
 
 def test_fuzz_empty_collections_never_crash() -> None:
