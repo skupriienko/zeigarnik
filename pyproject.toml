@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "zeigarnik"
-version = "0.1.1"
+version = "0.1.2"
 description = "Overcome task-initiation paralysis and context-switch amnesia using 2-minute Zeigarnik micro-starters, Arrhenius barrier decomposition, Phoenix salvage scoring, working-memory scent trails, and open-loop offloading."
 readme = "README.md"
 authors = [
