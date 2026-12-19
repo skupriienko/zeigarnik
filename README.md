@@ -16,6 +16,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ```python
 """Quickstart example for zeigarnik."""
+
 from zeigarnik import (
     OpenLoop,
     PhoenixCandidate,
@@ -34,7 +35,9 @@ def main() -> None:
     cat = decompose_activation_barrier("Refactor parser", ea=10.0, catalyst_factor=0.4)
     assert cat.catalyzed_ea < cat.original_ea
 
-    phoenix = score_phoenix_salvage([PhoenixCandidate(name="old-cache", reusability=8.0, strategic_fit=7.5, age_days=30.0)])
+    phoenix = score_phoenix_salvage(
+        [PhoenixCandidate(name="old-cache", reusability=8.0, strategic_fit=7.5, age_days=30.0)]
+    )
     assert phoenix.candidate_count == 1
 
     trail = capture_scent_trail("src/engine.py", "parse_ast", "Add edge-case test for empty AST")
