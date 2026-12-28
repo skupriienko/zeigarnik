@@ -1,90 +1,131 @@
-# Competitive Research: `zeigarnik`
+# zeigarnik — Competitive Research
 
 ## Executive Summary
 
-Teams adopting automated verification and structured diagnostics face a recurring trade-off between heavyweight SaaS/cloud platforms, brittle ad-hoc scripts, and non-deterministic LLM prompts. `zeigarnik` fills the **local-first, zero-egress, deterministic CLI + Python API + Stdio MCP** niche so engineers can run repeatable checks inside CI/CD pipelines and AI agent workflows with zero vendor lock-in.
+Tools addressing open loops, procrastination, and context-switch recovery fall into **personal GTD task managers** (**Todoist**, **Things 3**, **Sunsama**) and **distributed background task queues** (**Celery**).
 
-## Key Research Findings (Cited)
+While task apps store long-term lists in cloud UIs, none of them provide a **zero-dependency, deterministic Python library, CLI, and stdio MCP server** that generates **2-minute inertia starters**, decomposes **Arrhenius activation barriers**, scores **Phoenix salvage candidates**, and captures **SHA-digested working-memory scent trails**. `zeigarnik` (`v0.1.2`) fills that lightweight developer-local niche.
 
-1. **Zero-toolchain CLI distribution accelerates adoption.** Projects like `astral-sh/uv` and `astral-sh/ruff` prove that fast, self-contained local CLIs with drop-in ergonomics dramatically outperform multi-service developer tools ([astral-sh/uv](https://github.com/astral-sh/uv), [astral-sh/ruff](https://github.com/astral-sh/ruff)).
-2. **Rust core + Python interface sets the performance benchmark.** `PyO3/pyo3` and `pydantic/pydantic-core` demonstrate that pairing safe native acceleration with typed Python APIs preserves developer ergonomics while eliminating runtime bloat ([PyO3/pyo3](https://github.com/PyO3/pyo3), [pydantic/pydantic-core](https://github.com/pydantic/pydantic-core)).
-3. **Model Context Protocol (MCP) is the standard agent tool layer.** Official Python SDK patterns (`modelcontextprotocol/python-sdk` and FastMCP) establish Stdio JSON-RPC 2.0 as the lowest-friction integration surface for local AI coding agents ([modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk), [FastMCP](https://gofastmcp.com/)).
-4. **Deterministic gates outperform raw LLM scoring in CI.** Unlike stochastic prompt-based checks, stateful and deterministic graph/rule engines (`langchain-ai/langgraph` orchestration philosophy) provide repeatable audit trails and predictable exit codes ([langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)).
-5. **Reader-first documentation lowers onboarding time.** Top-starred repositories follow `standard-readme` structure with concise value propositions, badges, and copy-pasteable quickstarts ([standard-readme](https://github.com/standard-readme/standard-readme), [badges/shields](https://github.com/badges/shields)).
+## Key Research Findings
+
+1. **Attention Residue Degrades Post-Switch Performance**: Sophie Leroy (*Organizational Behavior and Human Decision Processes*, 2009) established that unfinished tasks leave "attention residue" in working memory when switching to a new task—and that writing an explicit "ready-to-resume" plan helps disengage cleanly (https://doi.org/10.1016/j.obhdp.2009.04.002).
+2. **Interruptions Cost ~23 Minutes of Recovery Time**: Gloria Mark et al. (*CHI 2008*, *"The Cost of Interrupted Work: More Speed and Stress"*) showed knowledge workers compensate for interruptions with higher stress and time pressure, taking ~23 minutes to return to a primary task (https://dl.acm.org/doi/10.1145/1357054.1357072).
+3. **Only 10% of Interrupted Developers Resume Coding Within 1 Minute**: Parnin & Rugaber (*Software Quality Journal*, 2011) analyzed over 10,000 programming sessions from 86 developers, finding only 10% resumed within a minute and only 7% went straight to editing without searching to rebuild context (https://doi.org/10.1007/s11219-010-9104-9).
+4. **Bluma Zeigarnik's Effect Drives Open-Loop Friction**: Uncompleted tasks remain persistently active in prospective memory (Dodhia & Dismukes, 2005), causing both procrastination and mental fatigue until externalized.
+5. **Commercial GTD Apps Focus on Cloud Capture & Daily Rituals**: **Todoist** prioritizes rapid NLP capture, **Things 3** prioritizes aesthetic Apple-ecosystem GTD lists, and **Sunsama** guides realistic daily scoping (https://todoist.com/, https://culturedcode.com/things/, https://www.sunsama.com/).
+6. **Celery Solves a Totally Different Problem**: Distributed task queues execute asynchronous worker jobs across brokers—unrelated to human working-memory offloading or context reload.
 
 ## Competitor Profiles
 
-### 1. Generic Cloud LLM APIs & Prompt Wrappers
-- **Strengths:** Broad natural-language flexibility and zero domain modeling upfront.
-- **Limitations:** Non-deterministic outputs, ongoing per-token cost, rate limits, and outbound data egress that violates strict air-gapped or privacy policies.
+### 1. Todoist
+- **Category**: Commercial cross-platform task manager (https://todoist.com/).
+- **Strengths**: Fast natural-language capture, reminders, recurring tasks, labels, and integrations across web, desktop, and mobile.
+- **Limitations**: Infinite backlogs can worsen open-loop guilt; lacks Arrhenius barrier modeling, Phoenix salvage scoring, and SHA-digested scent trails.
 
-### 2. Enterprise SaaS Analytics & Workflow Suites
-- **Strengths:** Managed dashboards, SSO/RBAC, team-wide historical reporting, and native Slack/Jira connectors.
-- **Limitations:** Subscription cost, cloud telemetry requirements, slow customization, and limited suitability as lightweight pre-commit or MCP gates.
+### 2. Things 3 (Cultured Code)
+- **Category**: Commercial Apple-ecosystem GTD task manager (https://culturedcode.com/things/).
+- **Strengths**: Clean GTD buckets (`Inbox`, `Today`, `Upcoming`, `Anytime`, `Someday`), checklists, and Evening Review reduce visual overwhelm.
+- **Limitations**: Apple-only proprietary app; no headless Python SDK, CLI, or stdio MCP server.
 
-### 3. Heavyweight Python ML / Data-Science Stacks
-- **Strengths:** Rich ecosystem for neural embeddings, statistical modeling, and distributed compute (`ray-project/ray`).
-- **Limitations:** Large dependency trees, slow cold-start in CI runners, and operational complexity disproportionate to focused deterministic checks.
+### 3. Sunsama
+- **Category**: Commercial guided daily planner (https://www.sunsama.com/).
+- **Strengths**: Pulls tasks from Jira/Todoist/Gmail/Calendar into realistic daily startup/shutdown rituals with timeboxing.
+- **Limitations**: Subscription cloud service; no deterministic scent-trail digesting or Phoenix prototype salvage scoring.
 
-### 4. Ad-Hoc Internal Scripts & Spreadsheets
-- **Strengths:** Fast to prototype for a single team or one-off analysis.
-- **Limitations:** Undocumented edge cases, no shared typed contract, fragile error handling, and no standard MCP/CLI interface for agentic reuse.
+### 4. Celery
+- **Category**: Open-source distributed task queue for Python (https://docs.celeryq.dev/).
+- **Strengths**: Reliable asynchronous job execution, retries, and scheduling across Redis/RabbitMQ brokers.
+- **Limitations**: Built for *machine* background jobs, not human task initiation or cognitive offloading.
 
-### 5. Plugin Microkernels (`pytest-dev/pluggy` Pattern)
-- **Strengths:** Clean separation between core hooks and domain extensions ([pytest-dev/pluggy](https://github.com/pytest-dev/pluggy)).
-- **Limitations:** Provides extension plumbing rather than ready-to-run domain engines.
+### 5. Plain Markdown / Scratchpads
+- **Category**: Unstructured local text notes.
+- **Strengths**: Zero lock-in, instant typing, works in any editor.
+- **Limitations**: No structured `trail_digest`, urgency-sorted `OffloadReport`, or deterministic 2-minute micro-starter generation.
 
-## Competitive Comparison Matrix
+## Multi-Dimensional Comparison Matrix
 
-| Dimension | `zeigarnik` | Cloud LLM Prompts | Enterprise SaaS | Ad-Hoc Scripts | Heavy ML Stack | Plugin Microkernel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Determinism** | Exact (100%) | Low (stochastic) | High | Medium | Medium | N/A (framework) |
-| **Zero-Egress / Local-First** | Yes | No (API egress) | No (cloud) | Yes | Usually | Yes |
-| **Runtime Dependencies** | Minimal / Zero | SDK + Network | Hosted | Varies | Heavy | Minimal |
-| **CI/CD Exit-Code Gate** | Native | Fragile | Webhook/API | Manual | Slow | Via plugins |
-| **Stdio MCP Tooling** | Native | External wrapper | Rare | None | Custom | Custom |
-| **Cold-Start Speed** | Instant (`<10 ms`) | Network-bound | N/A | Fast | Slow | Fast |
-| **Maintenance Burden** | Low | Prompt drift | Vendor lock-in | High | High | Low |
-| **Air-Gapped Ready** | Yes | No | No | Yes | Partial | Yes |
+| Dimension | `zeigarnik` | Todoist | Things 3 | Sunsama | Celery |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Primary Job** | Initiation, salvage & scent trails | Fast GTD capture | Apple GTD lists | Daily guided plan | Async job queue |
+| **2-Min Inertia Starter** | Built-in (`engine.py`) | Manual | Manual | Guided ritual | N/A |
+| **Arrhenius Barrier Catalyst** | Built-in | No | No | No | N/A |
+| **Phoenix Salvage Scoring** | Built-in | No | No | No | N/A |
+| **Working-Memory Scent Trail** | SHA-digested | No | No | No | N/A |
+| **Open-Loop Offloading** | Built-in (`OffloadReport`) | Cloud inbox | GTD buckets | Daily container | Broker queue |
+| **Cross-Device Mobile Sync** | No (stateless) | Yes | Apple sync | Yes | N/A |
+| **Runtime Dependencies** | `0` (pure stdlib) | Cloud app | Apple app | Cloud app | Broker + worker |
+| **Stdio MCP Server** | Built-in (`zeigarnik-mcp`) | Plugin | None | None | None |
+| **Offline / Zero Egress** | Yes (100% local) | No (cloud) | Local + sync | No (cloud) | Self-hosted |
+| **License / Cost** | MIT (free) | Freemium / Paid | One-time paid | Subscription | BSD-3-Clause |
 
-## When to Choose Competitors Instead
+## Architectural Differentiators
 
-- Choose **Cloud LLM APIs** when you need open-ended prose generation, creative synthesis, or fuzzy classification over unconstrained natural language where determinism is not required.
-- Choose **Enterprise SaaS suites** when your primary need is cross-org dashboards, SSO/RBAC governance, or managed integrations with external ticketing/HR systems.
-- Choose **Heavy ML / distributed compute stacks** (e.g., [ray-project/ray](https://github.com/ray-project/ray)) when operating on multi-gigabyte corpora or training custom neural models.
-- Choose **Ad-hoc scripts** only for disposable one-off explorations that will never enter CI/CD or be called by an automated agent.
+- **Research-Grounded Context Reload**: Directly implements Leroy's "ready-to-resume" closure ritual as a deterministic, SHA-digested `ScentTrail`.
+- **Prototype Salvage Math**: `score_phoenix_salvage()` objectively ranks dormant prototypes by reusability, strategic fit, and age.
+- **Zero-Dependency Local Execution**: Pure Python 3.11+ stdlib with native `zeigarnik-mcp` stdio support.
 
-## Verified Primary Sources
+## When Competitors Are Strictly Superior
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-6. `FastMCP` — https://gofastmcp.com/
-7. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-8. `ray-project/ray` — https://github.com/ray-project/ray
-9. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-10. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-11. `badges/shields` — https://github.com/badges/shields
+- Choose **Todoist** for **cross-platform mobile capture, reminders, and team task sharing**.
+- Choose **Things 3** for a **polished Apple-ecosystem personal GTD app**.
+- Choose **Sunsama** for **guided daily startup/shutdown rituals** aggregating Jira, Gmail, and Calendar.
+- Choose **Celery** for **distributed asynchronous machine job execution**.
 
-## Evaluation & Adoption Rubric
+## Evaluation Methodology
 
-| Criterion | Question to Ask Before Adopting `zeigarnik` | Expected Outcome |
-| :--- | :--- | :--- |
-| **Determinism** | Does this check run in CI or automated agent loops? | Same input always produces identical output |
-| **Data Privacy** | Can payloads leave the local workstation or VPC? | No — zero egress required |
-| **Latency Budget** | Is sub-second feedback required on every PR/commit? | Yes — lightweight local execution |
-| **Agent Integration** | Do coding agents need structured JSON-RPC tool access? | Yes — native Stdio MCP server |
-| **Maintainability** | Does the team want minimal runtime dependencies? | Yes — zero/minimal dependency footprint |
+Each tool was evaluated on documented upstream capabilities: task-initiation starters, barrier modeling, prototype salvage, scent trails, open-loop offloading, mobile sync, and runtime footprint. No synthetic latency benchmarks against external platforms are claimed.
 
-## Migration Path from Alternatives
+## Deep-Dive Trade-Offs: Local Momentum vs. Cloud Lists
 
-1. **Baseline Run:** Invoke `zeigarnik` locally alongside your existing script or checklist and compare findings.
-2. **Warn-Only CI Gate:** Add `zeigarnik` as a non-blocking step in GitHub Actions to measure signal-to-noise ratio.
-3. **Enforcing Gate:** Flip to blocking exit codes once baseline rules and thresholds match team conventions.
-4. **MCP Integration:** Register `zeigarnik-mcp` in your local agent configuration so assistants validate inputs before opening PRs.
+1. **Closing Open Loops vs. Accumulating Backlogs**: `zeigarnik` focuses on statelessly lowering activation energy and recording scent trails before switching away.
+2. **Developer Automation vs. Mobile UX**: Zero-dep Python + MCP integrates directly into coding agents; mobile apps excel at on-the-go capture.
 
-## Methodology Note
+## Maintenance & Update Cadence
 
-Competitive comparisons reflect publicly documented capabilities and architectural patterns verified during Stage 1 portfolio research (`2024–2026`). Star counts, licenses, and repository links are subject to upstream evolution. Always re-verify upstream releases before making long-term procurement decisions.
+- **Quarterly**: Re-verify upstream links and features for Todoist, Things 3, Sunsama, and Celery.
+- **Per Release**: Re-run `pytest -q --repos zeigarnik` alongside `pytest -q`.
+
+## Frequently Asked Questions (FAQ)
+
+**Q: Can `zeigarnik` replace Celery for background jobs?**
+No. It is a stateless cognitive-momentum and context-reload utility, not a distributed queue.
+
+**Q: Can `zeigarnik` sync tasks across my phone and laptop?**
+No. It operates statelessly via Python API, CLI, and MCP without cloud sync.
+
+## Summary Recommendation
+
+- **Task Initiation, Salvage & Scent Trails**: Adopt `zeigarnik` (`pip install -e .`).
+- **Long-Term Personal Lists & Daily Planning**: Pair with **Todoist**, **Things 3**, or **Sunsama**.
+
+## Glossary
+
+- **Attention Residue**: Lingering cognitive load from an unfinished prior task (Leroy, 2009).
+- **Prospective Memory**: Memory for future intentions interrupted mid-flight (Dodhia & Dismukes, 2005).
+- **Scent Trail**: Minimal `(file_path, symbol, next_step)` digest enabling rapid context reload.
+
+## Sources & References
+
+1. Leroy (2009) — *Why is it so hard to do my work? The challenge of attention residue*: https://doi.org/10.1016/j.obhdp.2009.04.002
+2. Mark, Gudith & Klocke (CHI 2008) — *The Cost of Interrupted Work*: https://dl.acm.org/doi/10.1145/1357054.1357072
+3. Parnin & Rugaber (2011) — *Resumption Strategies for Interrupted Programming Tasks*: https://doi.org/10.1007/s11219-010-9104-9
+4. Todoist: https://todoist.com/
+5. Things 3 (Cultured Code): https://culturedcode.com/things/
+6. Sunsama: https://www.sunsama.com/
+7. Celery Distributed Task Queue: https://docs.celeryq.dev/
+
+*Maintained in `skupriienko/zeigarnik` under MIT.*
+
+## Additional Research Context
+
+- **Ready-to-Resume Plans**: Leroy & Glomb demonstrated that brief explicit transition notes measurably reduce attention residue on task switches.
+- **Code Navigation Overhead**: Parnin & Rugaber showed developers spend significant recovery time searching across files after interruptions.
+- **Zero-Telemetry Offloading**: Externalizing open loops locally removes cognitive load without introducing cloud notification clutter.
+
+## Summary Verdict
+
+- **Cross-Device Task Management**: Use **Todoist**, **Things 3**, or **Sunsama**.
+- **Distributed Job Queues**: Use **Celery**.
+- **Developer-Local Initiation, Salvage & Scent Trails**: Use **`zeigarnik`**.
+
+*Last verified against upstream documentation in 2026.*

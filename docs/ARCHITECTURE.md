@@ -1,97 +1,113 @@
 # zeigarnik — Architecture
 
-## Overview
+## 1. Architectural Overview
 
-`zeigarnik` is a lightweight Python library, CLI (`zeigarnik`), and stdio JSON-RPC 2.0 MCP server (`zeigarnik-mcp`) for lowering task activation energy. It implements 2-minute inertia starters, Arrhenius activation-barrier decomposition, Phoenix salvage scoring, SHA-digested working-memory scent trails, and open-loop offloading.
+`zeigarnik` (`v0.1.2`) is a zero-runtime-dependency cognitive-momentum and context-reload toolkit built solely on Python 3.11+ standard library modules (`dependencies = []`). It targets task-initiation paralysis and context-switch amnesia through five deterministic functions in `src/zeigarnik/engine.py` backed by typed dataclasses in `src/zeigarnik/models.py`, a 6-subcommand CLI (`zeigarnik`), and a stdio JSON-RPC 2.0 MCP server (`zeigarnik-mcp`).
 
-## Pipeline
+## 2. Processing Pipeline Diagram
 
-```
-Stalled Task / Open Loops -> engine.py / models.py -> JSON / CLI / MCP
-```
-
-- `engine.py`: `generate_inertia_starter`, `decompose_activation_barrier`, `score_phoenix_salvage`, `capture_scent_trail`, `externalize_open_loops`.
-- `models.py`: Typed dataclasses (`InertiaStarter`, `CatalystResult`, `PhoenixCandidate`, `PhoenixReport`, `ScentTrail`, `OpenLoop`, `OffloadReport`).
-
-## FMEA (Failure Mode and Effects Analysis)
-
-| ID | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| F1 | Empty task title or open-loop list | Blank starter or report | 4 | 2 | 2 | 16 | Return safe typed empty/default reports |
-| F2 | Negative `ea` or `catalyst_factor` | Nonsensical catalyzed barrier | 5 | 2 | 2 | 20 | Validate bounds before Arrhenius calculation |
-| F3 | Duplicate scent trail inputs | Colliding digests | 2 | 2 | 1 | 4 | Deterministic SHA digest over canonical fields |
-
-## Verification
-
-- Specification: [`docs/spec.md`](spec.md)
-- Tests: `pytest -q`
-## Detailed Architecture: `zeigarnik`
-
-### Dual-Plane Execution Pipeline
 ```text
-+-------------------------------------------------------------------+
-|  Caller Layer: CLI (`zeigarnik`) | Python API | MCP (`zeigarnik-mcp`)   |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 1: Input Validation & Schema Normalization                 |
-|  - Strict typed contracts, empty-input guards, range bounds       |
-|  - Zero-egress local execution (no external network telemetry)    |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 2: Deterministic Core Engine                               |
-|  - Reproducible pure-Python stdlib (and Safe Rust where present)  |
-|  - Identical output for identical input across OS/Python versions |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Output Layer: Typed Report | JSON | Non-Zero CI Exit Codes       |
-+-------------------------------------------------------------------+
++-----------------------------------------------------------------------------+
+|                        zeigarnik (Python 3.11+ stdlib)                      |
+|                                                                             |
+|  Stalled Task  |  Activation Barrier  |  Phoenix Candidates  |  Open Loops  |
+|                                     |                                       |
+|                                     v                                       |
+|  [models.py]  Typed Dataclasses                                             |
+|               (InertiaStarter, CatalystResult, PhoenixCandidate,            |
+|                PhoenixReport, ScentTrail, OpenLoop, OffloadReport)          |
+|                                     |                                       |
+|         +---------------+-----------+-----------+---------------+           |
+|         v               v                       v               v           |
+|  generate_inertia_  decompose_          score_phoenix_   capture_scent_     |
+|  starter()          activation_         salvage()        trail() &          |
+|  (<=5m microstep)   barrier()           (reusability &   externalize_open_  |
+|                     (catalyzed_ea)      strategic fit)   loops()            |
+|         |               |                       |               |           |
+|         +---------------+-----------+-----------+---------------+           |
+|                                     v                                       |
+|  [cli.py]  inertia | catalyst | phoenix | scent-trail |   [mcp_server.py]   |
+|            offload | check-license                         stdio JSON-RPC   |
++-----------------------------------------------------------------------------+
 ```
 
-### Module Boundaries & Parity Invariants
-- **Input Plane:** Parses CLI flags, JSON/YAML payloads, or MCP tool calls into validated domain models before computation.
-- **Engine Plane:** Performs pure, side-effect-free calculations with explicit boundary guards and deterministic ordering.
-- **Transport Plane:** Exposes identical semantics across Python API, CLI subcommands, and Stdio JSON-RPC 2.0 MCP tools.
-- **Zero-Egress Guarantee:** No outbound network calls, cloud uploads, or telemetry beacons during validation or analysis.
-- **Fallback Parity:** Where an optional Pure Safe Rust accelerator exists, the pure-Python path maintains exact contract parity.
+## 3. Source Module Map (`src/zeigarnik/`)
 
-### Operational Flow
-1. Receive structured input via CLI, Python SDK, or MCP JSON-RPC `tools/call`.
-2. Normalize fields, validate preconditions, and reject malformed payloads early.
-3. Execute deterministic analysis or gate evaluation.
-4. Emit structured JSON or typed dataclasses with reproducible diagnostics.
-5. Return exit code `0` on clean pass or non-zero on gate violation / invalid input.
+| Module | Primary Responsibility | Key Contracts / Guarantees |
+| :--- | :--- | :--- |
+| `__init__.py` | Public SDK exports | Typed (`py.typed`), clean public API |
+| `models.py` | `InertiaStarter`, `CatalystResult`, `PhoenixCandidate`, `PhoenixReport`, `ScentTrail`, `OpenLoop`, `OffloadReport` | JSON-serializable typed dataclasses |
+| `engine.py` | `generate_inertia_starter`, `decompose_activation_barrier`, `score_phoenix_salvage`, `capture_scent_trail`, `externalize_open_loops` | Pure deterministic functions; zero side effects |
+| `cli.py` | CLI entrypoint (`zeigarnik`) | `inertia`, `catalyst`, `phoenix`, `scent-trail`, `offload`, `check-license` |
+| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`zeigarnik-mcp`) | Bounded stdio framing; no stdout log leakage |
 
-### Benchmarks & Performance Envelope
-| Operation Class | Runtime Target | Memory Profile | Determinism |
-| :--- | :--- | :--- | :--- |
-| Single-payload validation | `< 5 ms` (local stdlib) | O(n) bounded | 100% deterministic |
-| Batch directory/list scan | Linear in input size | Streaming / bounded | Order-invariant |
-| MCP stdio round-trip | `< 10 ms` overhead | Stateless per call | Exact JSON-RPC 2.0 |
+## 4. Core Capabilities
 
-### AIAG-VDA FMEA (Failure Modes & Effects Analysis)
-| # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | Empty or missing input payload | Crash or misleading pass | 6 | 3 | 2 | 36 | Explicit precondition guard with typed error |
-| 2 | Out-of-range numeric parameter | Skewed score / NaN | 7 | 3 | 3 | 63 | Validate bounds before normalization/division |
-| 3 | Non-UTF-8 or malformed JSON/text | Unhandled decode exception | 5 | 3 | 2 | 30 | Strict UTF-8 / JSON parse boundary with clean message |
-| 4 | Unbounded graph/tree traversal | High latency or recursion limit | 7 | 2 | 2 | 28 | Visited-set tracking and explicit depth caps |
-| 5 | Optional Rust binary unavailable | Degraded throughput | 3 | 4 | 2 | 24 | Seamless exact-parity pure-Python fallback |
-| 6 | MCP response exceeds character cap | Truncated agent context | 5 | 3 | 2 | 30 | Bounded summary serialization |
+1. **2-Minute Inertia Starter (`generate_inertia_starter`)**: Collapses intimidating tasks (e.g., 45-minute migration validators) into a concrete micro-action with `duration_minutes <= 5`.
+2. **Arrhenius Barrier Catalyst (`decompose_activation_barrier`)**: Models task-initiation friction using `ea` and `catalyst_factor`, returning a reduced `catalyzed_ea < original_ea`.
+3. **Phoenix Salvage Scorer (`score_phoenix_salvage`)**: Ranks abandoned prototypes using `reusability`, `strategic_fit`, and `age_days`.
+4. **Working-Memory Scent Trail (`capture_scent_trail`)**: Captures `(file_path, symbol, next_step)` into a deterministic `trail_digest` for fast context reload after interruptions.
+5. **Open-Loop Offloading (`externalize_open_loops`)**: Converts floating mental commitments (`OpenLoop(title, urgency)`) into a structured `OffloadReport`.
 
-### Verification Checklist
-- [x] Zero external Python runtime dependencies (where applicable)
-- [x] Deterministic output across repeated invocations
-- [x] Documented `When NOT to Use` boundaries in `README.md`
-- [x] Stdio MCP / CLI / API contract alignment
+## 5. Core Design Invariants
 
-### Security & Privacy Posture
-- All processing happens strictly in-memory or on explicitly requested local paths.
-- No credentials, API keys, or external endpoints are required for core execution.
-- Safe defaults fail closed on invalid schema inputs rather than silently coercing.
-- Suitable for air-gapped CI/CD runners and local developer workstations.
+1. **Zero Runtime Dependencies**: `pyproject.toml` declares `dependencies = []` — runs purely on Python 3.11+ stdlib.
+2. **Strict Typing & Mutation Testing**: Configured with `mypy --strict` and `mutmut` targeting `src/zeigarnik`.
+3. **Deterministic Digests**: `capture_scent_trail` always produces the same `trail_digest` for identical context tuples.
+4. **Local-Only Privacy**: Personal open loops and project drafts never leave the local machine.
+
+## 6. AIAG-VDA FMEA (Failure Mode and Effects Analysis)
+
+| ID | Failure Mode | Potential Effect | S | O | D | RPN | Mitigation & Control |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| F1 | Empty task title passed to starter | Blank `micro_action` returned | 4 | 2 | 1 | 8 | Input validation in `generate_inertia_starter` |
+| F2 | Invalid `catalyst_factor` outside `(0, 1]` | `catalyzed_ea` not lower than `original_ea` | 5 | 2 | 1 | 10 | Bounds check in `decompose_activation_barrier` |
+| F3 | Empty `PhoenixCandidate` list | Zero-division or empty ranking crash | 4 | 2 | 1 | 8 | Safe empty `PhoenixReport` return |
+| F4 | Missing `next_step` in scent trail | Weak resumption cue after switch | 5 | 3 | 2 | 30 | Typed required argument in `capture_scent_trail` |
+| F5 | Mistaken for distributed task queue | Unreliable background execution | 7 | 1 | 2 | 14 | Explicit non-goal under `When NOT to Use` |
+| F6 | Mistaken for long-term issue tracker | Lost team task history | 6 | 2 | 2 | 24 | Explicit non-goal: stateless utility only |
+
+## 7. CLI & MCP Integration Surface
+
+- **CLI**: `zeigarnik inertia`, `catalyst`, `phoenix`, `scent-trail`, `offload`, `check-license`.
+- **MCP Server**: `zeigarnik-mcp` over stdio JSON-RPC 2.0 for coding and productivity agents.
+
+## 8. Verification & Quality Gates
+
+- **Test Suite**: `pytest -q`
+- **Lint & Strict Typing**: `ruff check` (`E`, `F`, `I`, `UP`, `B`, `SIM`) and `mypy --strict`
+- **Mutation Testing**: `mutmut` targeting `src/zeigarnik`
+- **Runnable Example**: `python examples/quickstart.py`
+- **Related Docs**: `docs/spec.md`, `docs/COMPETITIVE_RESEARCH.md`
+
+## 9. Scope Boundaries
+
+`zeigarnik` is **not** a distributed task queue (like Celery) and **not** a long-term issue tracker (like Jira or Linear).
+
+## 10. Operational Notes
+
+- Call `capture_scent_trail()` right before switching away from a deep debugging session so reloading context takes seconds instead of ~23 minutes.
+- Run `python examples/quickstart.py` to verify all five engines end to end.
+
+## 11. Glossary
+
+- **Zeigarnik Effect**: Tendency for unfinished or interrupted tasks to occupy working memory more persistently than completed ones.
+- **Open Loop**: Any uncaptured or unresolved commitment consuming prospective memory.
+- **Scent Trail**: Minimal structured pointer (`file`, `symbol`, `next_step`) reducing context-switch resumption cost.
+
+## 12. Related Specifications
+
+- Technical specification: `docs/spec.md`
+- Competitive comparison: `docs/COMPETITIVE_RESEARCH.md`
+- License: `MIT` (`LICENSE`)
+
+*Verified for `zeigarnik` `v0.1.2` (`MIT`).*
+
+## 13. Example Quickstart Summary
+
+- `generate_inertia_starter("Write migration validator", est_minutes=45)` returns `duration_minutes <= 5`.
+- `decompose_activation_barrier("Refactor parser", ea=10.0, catalyst_factor=0.4)` returns `catalyzed_ea < original_ea`.
+- `capture_scent_trail("src/engine.py", "parse_ast", "Add edge-case test for empty AST")` emits a deterministic `trail_digest`.
+- `externalize_open_loops([OpenLoop(title="Reply to PR review", urgency=4)])` produces an urgency-structured `OffloadReport`.
+
+*Run `python examples/quickstart.py` to verify locally.*

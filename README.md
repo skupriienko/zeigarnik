@@ -19,7 +19,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ## Quickstart
 
-Deterministic `zeigarnik` workflows and examples for **Quickstart** are documented below.
+Run `zeigarnik` locally using the Python API, CLI, or stdio MCP server below.
 
 ### Python API (`examples/quickstart.py`)
 
@@ -103,12 +103,15 @@ pytest -q
 
 ## Competitive Comparison Matrix
 
-| Capability | `zeigarnik` | Standard To-Do Apps | Sticky Notes / Scratchpads | Celery / Task Queues |
-| :--- | :--- | :--- | :--- | :--- |
-| 2-min inertia starter | Deterministic | None | Manual | N/A |
-| Activation-barrier catalyst | Built-in | None | None | N/A |
-| Working-memory scent trail | SHA-digested | None | Unstructured | N/A |
-| MCP stdio server | Yes | Cloud/Plugin | None | N/A |
+| Capability | `zeigarnik` | Todoist | Things 3 | Sunsama | Celery |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2-min inertia starter | Built-in (`engine.py`) | Manual | Manual | Guided ritual | N/A |
+| Arrhenius barrier catalyst | Built-in | No | No | No | N/A |
+| Phoenix salvage scoring | Built-in | No | No | No | N/A |
+| Working-memory scent trail | SHA-digested | No | No | No | N/A |
+| Open-loop offloading | Built-in | Inbox capture | GTD lists | Daily container | Task queue |
+| Runtime dependencies | `0` (pure stdlib) | Cloud app | Apple app | Cloud app | Broker + worker |
+| Stdio MCP server | Built-in (`zeigarnik-mcp`) | Plugin | None | None | None |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
