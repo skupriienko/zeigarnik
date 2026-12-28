@@ -2,7 +2,14 @@
 
 ![Version](https://img.shields.io/badge/version-0.1.1-blue.svg) [![CI](https://github.com/skupriienko/zeigarnik/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/zeigarnik/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
+`zeigarnik` is a zero-dependency deterministic CLI, Python SDK, and Stdio MCP tool designed for reproducible local verification with zero external telemetry.
+
+## The Problem
 High activation energy and frequent context switches cause stalled tasks, lost working-memory context, and abandoned prototypes. `zeigarnik` generates 2-minute inertia starters, decomposes Arrhenius activation barriers, scores Phoenix salvage candidates, captures working-memory scent trails, and externalizes open loops.
+
+```
+Stalled Task -> [2m Inertia Starter] -> [Arrhenius Catalyst] -> [Scent Trail + Open-Loop Offload]
+```
 
 ## Installation
 
@@ -10,7 +17,9 @@ High activation energy and frequent context switches cause stalled tasks, lost w
 pip install -e . --no-build-isolation --no-deps
 ```
 
-## Verified Quickstart
+## Quickstart
+
+Deterministic `zeigarnik` workflows and examples for **Quickstart** are documented below.
 
 ### Python API (`examples/quickstart.py`)
 
@@ -91,6 +100,17 @@ Full technical specification: [docs/spec.md](docs/spec.md)
 ```bash
 pytest -q
 ```
+
+## Competitive Comparison Matrix
+
+| Capability | `zeigarnik` | Standard To-Do Apps | Sticky Notes / Scratchpads | Celery / Task Queues |
+| :--- | :--- | :--- | :--- | :--- |
+| 2-min inertia starter | Deterministic | None | Manual | N/A |
+| Activation-barrier catalyst | Built-in | None | None | N/A |
+| Working-memory scent trail | SHA-digested | None | Unstructured | N/A |
+| MCP stdio server | Yes | Cloud/Plugin | None | N/A |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 ## When NOT to Use
 
